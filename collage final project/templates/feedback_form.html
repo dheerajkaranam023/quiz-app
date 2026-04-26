@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+
+{% block title %}Feedback Form{% endblock %}
+
+{% block content %}
+<style>
+    /* Custom CSS for the Feedback Form */
+    body {
+        background-color: #f8f9fa; /* Light grey background */
+    }
+
+    .container {
+        max-width: 800px; /* Limit form width for better readability */
+        background-color: #ffffff; /* White background for the form container */
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    h2 {
+        color: #007bff; /* Primary blue color for the main heading */
+        font-weight: 700;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center; /* Ensure text is centered around the icon */
+    }
+
+    h2 .icon {
+        margin-right: 10px;
+        font-size: 1.5em; /* Larger icon */
+    }
+
+    h4 {
+        color: #343a40; /* Darker grey for section headings */
+        margin-top: 30px;
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        border-bottom: 2px solid #e9ecef; /* Underline for section headings */
+        display: flex;
+        align-items: center;
+    }
+
+    h4 .icon {
+        margin-right: 8px;
+        color: #28a745; /* Green color for section icons */
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057; /* Slightly darker label text */
+    }
+
+    .form-control, .form-control-sm {
+        border-radius: 5px;
+        border: 1px solid #ced4da;
+    }
+
+    .form-check-input:checked + .form-check-label {
+        font-weight: 500;
+        color: #007bff; /* Highlight selected radio/checkbox labels */
+    }
+
+    /* Styling for the option symbols */
+    .form-check-label .option-icon {
+        margin-right: 5px; /* Space between icon and text */
+        font-size: 0.9em; /* Slightly smaller than main icons */
+        color: #6c757d; /* Muted color for option icons */
+    }
+
+    .form-check-input:checked + .form-check-label .option-icon {
+        color: #007bff; /* Change color when option is selected */
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+        padding: 12px 25px;
+        font-size: 1.1em;
+        border-radius: 8px;
+        transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    /* Adjusting "Other" text input alignment */
+    .form-check-inline .form-control-sm {
+        margin-left: 5px;
+        vertical-align: middle;
+    }
+
+    hr {
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4"><span class="icon">📝</span> Feedback Form: Smart Interactive Quiz Platform</h2>
+    <p class="text-center mb-5">Thank you for using our Smart Interactive Quiz Platform! Please take a moment to provide your valuable feedback. Your responses will help us improve your experience.</p>
+
+    <form method="POST" action="{{ url_for('feedback_form') }}">
+        <hr class="my-4">
+
+        <h4><span class="icon">👤</span> 1. Basic Information (Optional)</h4>
+        <div class="mb-3">
+            <label for="name" class="form-label">Name:</label>
+            <input type="text" class="form-control" id="name" name="name">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="email" name="email">
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Role:</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="role" id="roleStudent" value="Student">
+                <label class="form-check-label" for="roleStudent"><span class="option-icon">🎓</span> Student</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="role" id="roleTeacher" value="Teacher">
+                <label class="form-check-label" for="roleTeacher"><span class="option-icon">👨‍🏫</span> Teacher</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="role" id="roleAdmin" value="Admin">
+                <label class="form-check-label" for="roleAdmin"><span class="option-icon">⚙️</span> Admin</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="role" id="roleOther" value="Other">
+                <label class="form-check-label" for="roleOther"><span class="option-icon">❓</span> Other:</label>
+                <input type="text" class="form-control-sm" id="roleOtherText" name="role_other_text" style="width: 100px;">
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4><span class="icon">✨</span> 2. Platform Experience</h4>
+        <div class="mb-3">
+            <label class="form-label">a. How would you rate your overall experience with the platform?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="overall_experience" id="expExcellent" value="Excellent" required>
+                <label class="form-check-label" for="expExcellent"><span class="option-icon">🌟</span> Excellent</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="overall_experience" id="expGood" value="Good" required>
+                <label class="form-check-label" for="expGood"><span class="option-icon">👍</span> Good</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="overall_experience" id="expAverage" value="Average" required>
+                <label class="form-check-label" for="expAverage"><span class="option-icon">😐</span> Average</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="overall_experience" id="expPoor" value="Poor" required>
+                <label class="form-check-label" for="expPoor"><span class="option-icon">👎</span> Poor</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">b. How easy was it to navigate and use the platform?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ease_of_use" id="easeVeryEasy" value="Very Easy" required>
+                <label class="form-check-label" for="easeVeryEasy"><span class="option-icon">✅</span> Very Easy</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ease_of_use" id="easeEasy" value="Easy" required>
+                <label class="form-check-label" for="easeEasy"><span class="option-icon">➕</span> Easy</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ease_of_use" id="easeDifficult" value="Difficult" required>
+                <label class="form-check-label" for="easeDifficult"><span class="option-icon">➖</span> Difficult</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ease_of_use" id="easeVeryDifficult" value="Very Difficult" required>
+                <label class="form-check-label" for="easeVeryDifficult"><span class="option-icon">❌</span> Very Difficult</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">c. Was the quiz content relevant and helpful?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="content_relevance" id="contentYes" value="Yes" required>
+                <label class="form-check-label" for="contentYes"><span class="option-icon">✔️</span> Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="content_relevance" id="contentNo" value="No" required>
+                <label class="form-check-label" for="contentNo"><span class="option-icon">✖️</span> No</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="content_relevance" id="contentSomewhat" value="Somewhat" required>
+                <label class="form-check-label" for="contentSomewhat"><span class="option-icon">〰️</span> Somewhat</label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">d. Did the platform function smoothly (no glitches or delays)?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="platform_smoothness" id="smoothYes" value="Yes" required>
+                <label class="form-check-label" for="smoothYes"><span class="option-icon">🟢</span> Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="platform_smoothness" id="smoothNo" value="No" required>
+                <label class="form-check-label" for="smoothNo"><span class="option-icon">🔴</span> No</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="platform_smoothness" id="smoothOccasionally" value="Occasionally faced issues" required>
+                <label class="form-check-label" for="smoothOccasionally"><span class="option-icon">🟠</span> Occasionally faced issues</label>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4><span class="icon">💡</span> 3. Features and Functionality</h4>
+        <div class="mb-3">
+            <label class="form-label">a. Which features did you find most useful? (Select all that apply)</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureTimer" value="Timer">
+                <label class="form-check-label" for="featureTimer"><span class="option-icon">⏱️</span> Timer</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureInstantFeedback" value="Instant Feedback">
+                <label class="form-check-label" for="featureInstantFeedback"><span class="option-icon">⚡</span> Instant Feedback</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureScoreSummary" value="Score Summary">
+                <label class="form-check-label" for="featureScoreSummary"><span class="option-icon">📊</span> Score Summary</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureLeaderboard" value="Leaderboard">
+                <label class="form-check-label" for="featureLeaderboard"><span class="option-icon">🏆</span> Leaderboard</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureReviewAnswers" value="Review Answers">
+                <label class="form-check-label" for="featureReviewAnswers"><span class="option-icon">🧐</span> Review Answers</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="most_useful_features" id="featureHints" value="Hints/Explanations">
+                <label class="form-check-label" for="featureHints"><span class="option-icon">❓</span> Hints/Explanations</label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="features_to_add" class="form-label">b. What features would you like to see added or improved?</label>
+            <textarea class="form-control" id="features_to_add" name="features_to_add" rows="4"></textarea>
+        </div>
+
+        <hr class="my-4">
+
+        <h4><span class="icon">🎨</span> 4. Design and Accessibility</h4>
+        <div class="mb-3">
+            <label class="form-label">a. How do you rate the platform's user interface (UI) design?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ui_design_rating" id="uiExcellent" value="Excellent" required>
+                <label class="form-check-label" for="uiExcellent"><span class="option-icon">🌟</span> Excellent</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ui_design_rating" id="uiGood" value="Good" required>
+                <label class="form-check-label" for="uiGood"><span class="option-icon">👍</span> Good</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ui_design_rating" id="uiFair" value="Fair" required>
+                <label class="form-check-label" for="uiFair"><span class="option-icon">😐</span> Fair</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ui_design_rating" id="uiPoor" value="Poor" required>
+                <label class="form-check-label" for="uiPoor"><span class="option-icon">👎</span> Poor</label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">b. Did you find the platform accessible across your devices (mobile, tablet, PC)?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="accessibility" id="accYes" value="Yes" required>
+                <label class="form-check-label" for="accYes"><span class="option-icon">📱</span> Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="accessibility" id="accNo" value="No" required>
+                <label class="form-check-label" for="accNo"><span class="option-icon">🚫</span> No</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="accessibility" id="accDidntTry" value="Didn't try" required>
+                <label class="form-check-label" for="accDidntTry"><span class="option-icon">🤷</span> Didn't try</label>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4><span class="icon">👍</span> 5. Overall Satisfaction</h4>
+        <div class="mb-4">
+            <label class="form-label">a. Would you recommend this platform to others?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="recommend_platform" id="recDefinitely" value="Definitely" required>
+                <label class="form-check-label" for="recDefinitely"><span class="option-icon">💯</span> Definitely</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="recommend_platform" id="recMaybe" value="Maybe" required>
+                <label class="form-check-label" for="recMaybe"><span class="option-icon">🤔</span> Maybe</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="recommend_platform" id="recNo" value="No" required>
+                <label class="form-check-label" for="recNo"><span class="option-icon">🙅</span> No</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mb-5">Submit Feedback</button>
+    </form>
+</div>
+
+<script>
+    // JavaScript to handle the "Other" text input for Role
+    document.addEventListener('DOMContentLoaded', function() {
+        const roleOtherRadio = document.getElementById('roleOther');
+        const roleOtherText = document.getElementById('roleOtherText');
+
+        // Function to update the value of the "Other" radio button
+        function updateRoleOtherValue() {
+            if (roleOtherRadio.checked && roleOtherText.value.trim() !== '') {
+                roleOtherRadio.value = "Other: " + roleOtherText.value.trim();
+            } else if (roleOtherRadio.checked && roleOtherText.value.trim() === '') {
+                roleOtherRadio.value = "Other"; // Reset if text is cleared while "Other" is selected
+            }
+        }
+
+        // Listen for change on the "Other" radio button
+        roleOtherRadio.addEventListener('change', function() {
+            if (this.checked) {
+                roleOtherText.focus(); // Focus on the text input when "Other" is selected
+                updateRoleOtherValue(); // Update value immediately if text is already present
+            }
+        });
+
+        // Listen for input on the "Other" text field
+        roleOtherText.addEventListener('input', updateRoleOtherValue);
+
+        // Ensure proper value on page load if "Other" was pre-selected (e.g., due to browser's autofill)
+        if (roleOtherRadio.checked) {
+            updateRoleOtherValue();
+        }
+    });
+</script>
+{% endblock %}

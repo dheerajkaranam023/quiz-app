@@ -1,0 +1,163 @@
+{% extends "layout.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #eab0d9, #caa4f7, #ffb493);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  table {
+    background-color: #fffdf8;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-collapse: separate;
+    border-spacing: 0 15px;
+    max-width: 900px;
+    width: 100%;
+    font-size: 16px;
+    color: #2a2a2a;
+  }
+
+  thead tr {
+    background-color: #9a1cf0;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  th, td {
+    padding: 15px 20px;
+    text-align: center;
+  }
+
+  tbody tr {
+    background-color: #ffe6db;
+    border-radius: 10px;
+  }
+
+  tbody tr:hover {
+    background-color: #ffd7c7;
+  }
+
+  h2, h3 {
+    color: #6c0066;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .button {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+  }
+
+  .button-primary {
+    background-color: #9a1cf0;
+    color: #fff0ea;
+  }
+  .button-primary:hover {
+    background-color: #7a0ec5;
+  }
+
+  .button-secondary {
+    background-color: #d1b2f5;
+    color: #6c0066;
+    cursor: not-allowed;
+  }
+
+  .button-info {
+    background-color: #6c0066;
+    color: #fff0ea;
+  }
+  .button-info:hover {
+    background-color: #4a0045;
+  }
+
+  .button-danger {
+    background-color: #c43375;
+    color: #fff0ea;
+    margin-top: 20px;
+    display: block;
+    width: 160px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .button-danger:hover {
+    background-color: #8a2355;
+  }
+
+  p {
+    color: #2a2a2a;
+    font-size: 16px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .icon {
+    margin-right: 6px;
+  }
+</style>
+
+<h2><i class="fas fa-user-circle icon"></i>Welcome, {{ session.username }}!</h2>
+<h3><i class="fas fa-list-alt icon"></i>Available Quizzes:</h3>
+
+{% if quizzes %}
+    <table>
+        <thead>
+            <tr>
+                <th><i class="fas fa-pen-square icon"></i>Quiz Name</th>
+                <th><i class="fas fa-align-left icon"></i>Description</th>
+                <th><i class="fas fa-user-shield icon"></i>Created By</th>
+                <th><i class="fas fa-cogs icon"></i>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ quiz.quiz_name }}</td>
+                    <td>{{ quiz.description }}</td>
+                    <td>{{ quiz.admin_email }}</td>
+                    <td>
+                        {% if quiz.user_attempts > 0 %}
+                            <button class="button button-secondary" disabled><i class="fas fa-check-circle icon"></i>Attempted</button>
+                            <a href="{{ url_for('quiz_results', quiz_id=quiz.quiz_id) }}" class="button button-info">
+                                <i class="fas fa-chart-bar icon"></i>View Results
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('attempt_quiz', quiz_id=quiz.quiz_id) }}" class="button button-primary">
+                                <i class="fas fa-play-circle icon"></i>Attempt Quiz
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p><i class="fas fa-info-circle icon"></i>No quizzes available yet. Please check back later!</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('logout') }}" class="button button-danger">
+  <i class="fas fa-sign-out-alt icon"></i>Logout
+</a>
+{% endblock %}

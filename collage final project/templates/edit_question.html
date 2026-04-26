@@ -1,0 +1,165 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Question{% endblock %}
+
+{% block content %}
+<style>
+  .edit-container {
+    background-color: #fffdf8;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    padding: 40px;
+    max-width: 750px;
+    margin: 40px auto;
+  }
+
+  .edit-container h2 {
+    color: #6c0066;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  textarea,
+  input[type="text"],
+  select,
+  input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffe6db;
+    font-size: 16px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  }
+
+  textarea:focus,
+  input[type="text"]:focus,
+  select:focus {
+    outline: none;
+    background-color: #ffd7c7;
+    box-shadow: 0 0 8px #9a1cf0;
+  }
+
+  .form-check {
+    margin-top: 10px;
+  }
+
+  .form-check-label {
+    margin-left: 6px;
+    font-size: 14px;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 14px 28px;
+    margin: 20px 10px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .button-primary {
+    background-color: #9a1cf0;
+    color: #fff;
+  }
+
+  .button-primary:hover {
+    background-color: #7a0ec5;
+  }
+
+  .button-secondary {
+    background-color: #ccc;
+    color: #333;
+  }
+
+  .button-secondary:hover {
+    background-color: #bbb;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="edit-container">
+  <h2>Edit Question for Quiz: {{ question.quiz_name }}</h2>
+
+  <form method="POST" action="{{ url_for('edit_question', question_id=question.question_id) }}" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="question_text">Question Text:</label>
+      <textarea id="question_text" name="question_text" rows="3" required>{{ question.question_text }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="option_a">Option A:</label>
+      <input type="text" id="option_a" name="option_a" value="{{ question.option_a }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="option_b">Option B:</label>
+      <input type="text" id="option_b" name="option_b" value="{{ question.option_b }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="option_c">Option C:</label>
+      <input type="text" id="option_c" name="option_c" value="{{ question.option_c }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="option_d">Option D:</label>
+      <input type="text" id="option_d" name="option_d" value="{{ question.option_d }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="correct_option">Correct Option:</label>
+      <select id="correct_option" name="correct_option" required>
+        <option value="A" {% if question.correct_option == 'A' %}selected{% endif %}>A</option>
+        <option value="B" {% if question.correct_option == 'B' %}selected{% endif %}>B</option>
+        <option value="C" {% if question.correct_option == 'C' %}selected{% endif %}>C</option>
+        <option value="D" {% if question.correct_option == 'D' %}selected{% endif %}>D</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="hint">Hint (Optional):</label>
+      <textarea id="hint" name="hint" rows="2">{{ question.hint or '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="video_file">Upload New Video (Optional):</label>
+      <input type="file" id="video_file" name="video_file" accept="video/*">
+      {% if question.video_filename %}
+        <p>Current video: <a href="{{ url_for('uploaded_file', filename=question.video_filename) }}" target="_blank">{{ question.video_filename }}</a></p>
+        <div class="form-check">
+          <input type="checkbox" id="remove_video" name="remove_video">
+          <label for="remove_video" class="form-check-label">Remove current video</label>
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="button button-primary">Save Changes</button>
+    <a href="{{ url_for('quiz_results', quiz_id=question.quiz_id) }}" class="button button-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

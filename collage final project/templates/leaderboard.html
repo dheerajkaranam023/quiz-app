@@ -1,0 +1,157 @@
+{% extends "layout.html" %}
+
+{% block title %}Leaderboard for {{ quiz.quiz_name }}{% endblock %}
+
+{% block content %}
+<!-- Font Awesome CDN for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0 20px 40px 20px;
+    background: linear-gradient(135deg, #eab0d9, #caa4f7, #ffb493);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 20px;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .logo-icon {
+    font-size: 48px;
+    color: #6c0066;
+    margin-right: 15px;
+  }
+
+  table {
+    max-width: 900px;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fffdf8;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    font-size: 16px;
+    color: #2a2a2a;
+    margin-bottom: 20px;
+  }
+
+  thead tr {
+    background-color: #9a1cf0;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    border: 1px solid #d6cbb3;
+    text-align: center;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #ffe6db;
+  }
+
+  tbody tr:hover {
+    background-color: #ffd7c7;
+  }
+
+  h2 {
+    color: #6c0066;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+  }
+
+  p {
+    text-align: center;
+    font-size: 16px;
+    color: #2a2a2a;
+    margin-top: 20px;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+  }
+
+  .button-secondary {
+    background-color: #d1b2f5;
+    color: #6c0066;
+  }
+
+  .button-secondary:hover {
+    background-color: #a67edb;
+  }
+
+  .fa-icon {
+    margin-right: 6px;
+  }
+</style>
+
+<div class="header-container">
+  <!-- Icon logo instead of image -->
+  <i class="fas fa-rocket logo-icon"></i>
+  <h2><i class="fas fa-crown fa-icon" style="color:#FFD700;"></i> Leaderboard: {{ quiz.quiz_name }}</h2>
+</div>
+
+{% if leaderboard_data %}
+    <table>
+        <thead>
+            <tr>
+                <th><i class="fas fa-trophy fa-icon"></i>Rank</th>
+                <th><i class="fas fa-user fa-icon"></i>Username</th>
+                <th><i class="fas fa-envelope fa-icon"></i>Email</th>
+                <th><i class="fas fa-star fa-icon"></i>Score</th>
+                <th><i class="fas fa-lightbulb fa-icon"></i>Hints</th>
+                <th><i class="fas fa-percent fa-icon"></i>50/50</th>
+                <th><i class="fas fa-calendar-alt fa-icon"></i>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in leaderboard_data %}
+            <tr>
+                <td>
+                  {% if loop.index == 1 %}
+                    🥇
+                  {% elif loop.index == 2 %}
+                    🥈
+                  {% elif loop.index == 3 %}
+                    🥉
+                  {% else %}
+                    {{ loop.index }}
+                  {% endif %}
+                </td>
+                <td>{{ entry.username }}</td>
+                <td>{{ entry.email }}</td>
+                <td>{{ "%.2f"|format(entry.score) }}</td>
+                <td>{{ entry.hints_used }}</td>
+                <td>{{ entry.fifty_fifty_used }}</td>
+                <td>{{ entry.attempt_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No attempts recorded for this quiz yet, or no data to display on the leaderboard.</p>
+{% endif %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="button button-secondary">
+  <i class="fas fa-arrow-left fa-icon"></i>Back to Dashboard
+</a>
+{% endblock %}

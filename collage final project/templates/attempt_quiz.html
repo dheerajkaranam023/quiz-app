@@ -1,0 +1,344 @@
+{% extends "layout.html" %}
+
+{% block title %}Attempt Quiz - {{ quiz.quiz_name }}{% endblock %}
+
+{% block content %}
+<style>
+    .options label {
+        font-size: 1.3rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+    .option-letter {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        border-radius: 50%;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        margin-right: 16px;
+        user-select: none;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+    label[data-option="A"] .option-letter {
+        background-color: #e74c3c; /* red */
+    }
+    label[data-option="B"] .option-letter {
+        background-color: #27ae60; /* green */
+    }
+    label[data-option="C"] .option-letter {
+        background-color: #f39c12; /* orange */
+    }
+    label[data-option="D"] .option-letter {
+        background-color: #2980b9; /* blue */
+    }
+    .options input[type="radio"] {
+        margin-right: 12px;
+        transform: scale(1.2);
+    }
+    .lifeline-buttons button {
+        margin-right: 12px;
+        padding: 8px 18px;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px; /* space between icon and text */
+    }
+    .button-info {
+        background-color: #6c63ff;
+        border: none;
+        color: white;
+        transition: background-color 0.3s ease;
+    }
+    .button-info:disabled {
+        background-color: #a29bfe;
+        cursor: not-allowed;
+    }
+    .hint {
+        font-style: italic;
+        margin-top: 12px;
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .timer-display {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #e74c3c; /* Red for urgency */
+        text-align: center;
+        margin-bottom: 20px;
+        background-color: #fff0ea;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 2px solid #9a1cf0;
+    }
+    .timer-display.warning {
+        color: #f39c12; /* Orange for warning */
+    }
+    .timer-display.critical {
+        color: #e74c3c; /* Red for critical */
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    a.button-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 6px;
+        background-color: #ddd;
+        color: #333;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+        transition: background-color 0.3s ease;
+    }
+    a.button-secondary:hover {
+        background-color: #ccc;
+    }
+</style>
+
+<h2>Attempting Quiz: {{ quiz.quiz_name }}</h2>
+<p>Question {{ current_question_number }} of {{ total_questions }}</p>
+
+{% if question %}
+    <form id="quiz-form" method="POST" action="{{ url_for('attempt_quiz', quiz_id=quiz.quiz_id) }}">
+        <input type="hidden" name="question_id" value="{{ question.question_id }}">
+        <input type="hidden" name="current_question_index" value="{{ current_question_index }}">
+        <input type="hidden" name="score" value="{{ score }}">
+        
+        {# These values are for display/initial state, they are NOT directly incremented by JS for submission #}
+        <input type="hidden" name="hints_used_current_attempt" id="hints_used_current_attempt" value="{{ hints_used_current_attempt }}">
+        <input type="hidden" name="fifty_fifty_used_current_attempt" id="fifty_fifty_used_current_attempt" value="{{ fifty_fifty_used_current_attempt }}">
+        
+        {# These flags are CRUCIAL. JS will set these to 'true' if lifeline used on THIS question #}
+        <input type="hidden" name="hint_used_on_this_q" id="hint_used_on_this_q" value="false">
+        <input type="hidden" name="fifty_fifty_used_on_this_q" id="fifty_fifty_used_on_this_q" value="false">
+        
+        <input type="hidden" id="time_limit_per_question" value="{{ time_limit_per_question }}">
+
+        <div class="timer-display" id="timer-display">Time Left: <span></span>s</div>
+
+        <div class="question-container">
+            <h3>{{ question.question_text }}</h3>
+
+            {% if question.video_filename %}
+                <div class="video-frame" style="max-width: 700px; margin: 20px auto; padding: 10px; border: 4px solid #9a1cf0; border-radius: 12px; box-shadow: 0 4px 12px rgba(154, 28, 240, 0.4); background: #f9f0ff;">
+                    <video width="100%" height="auto" controls style="border-radius: 8px;">
+                        <source src="{{ url_for('uploaded_file', filename=question.video_filename) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            {% endif %}
+
+            <div class="options" id="options-container">
+                <label data-option="A">
+                    <input type="radio" name="answer" value="A" required>
+                    <span class="option-letter">A</span> {{ question.option_a }}
+                </label><br>
+                <label data-option="B">
+                    <input type="radio" name="answer" value="B" required>
+                    <span class="option-letter">B</span> {{ question.option_b }}
+                </label><br>
+                <label data-option="C">
+                    <input type="radio" name="answer" value="C" required>
+                    <span class="option-letter">C</span> {{ question.option_c }}
+                </label><br>
+                <label data-option="D">
+                    <input type="radio" name="answer" value="D" required>
+                    <span class="option-letter">D</span> {{ question.option_d }}
+                </label><br>
+            </div>
+
+            <div class="lifeline-buttons">
+                {% if question.hint %}
+                    <button type="button" id="hint-button" class="button button-info" {% if hint_shown %}disabled{% endif %}>
+                        💡 Hint
+                    </button>
+                {% endif %}
+                <button type="button" id="fifty-fifty-button" class="button button-info" {% if options_50_50_removed %}disabled{% endif %}>
+                    ✂️ 50/50
+                </button>
+            </div>
+
+            <p id="hint-display" class="hint" style="display: {% if hint_shown %}block{% else %}none{% endif %};">
+                Hint: {{ question.hint }}
+            </p>
+        </div>
+
+        <div>
+            {% if current_question_number == total_questions %}
+                <input type="submit" value="Finish Quiz" class="button button-primary">
+            {% else %}
+                <input type="submit" value="Next Question" class="button button-primary">
+            {% endif %}
+        </div>
+    </form>
+{% else %}
+    <p>No questions found for this quiz.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('user_dashboard') }}" class="button-secondary">← Back to Quizzes</a>
+
+<a href="javascript:history.back()" class="button-secondary">⬅️ Back</a>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const quizForm = document.getElementById('quiz-form');
+        const hintButton = document.getElementById('hint-button');
+        const hintDisplay = document.getElementById('hint-display');
+        const fiftyFiftyButton = document.getElementById('fifty-fifty-button');
+        const optionsContainer = document.getElementById('options-container');
+        const timerDisplay = document.getElementById('timer-display');
+        const timerSpan = timerDisplay.querySelector('span');
+        const timeLimitPerQuestion = parseInt(document.getElementById('time_limit_per_question').value);
+
+        // These values are initialized from the backend and reflect the TOTAL lifelines used so far in the attempt.
+        // They are NOT incremented client-side for submission purposes.
+        let hintsUsedTotal = parseInt(document.getElementById('hints_used_current_attempt').value);
+        let fiftyFiftyUsedTotal = parseInt(document.getElementById('fifty_fifty_used_current_attempt').value);
+
+        // These flags track if a lifeline was used on *THIS SPECIFIC QUESTION*.
+        // They are crucial for the backend to correctly increment.
+        let hintUsedOnThisQ = document.getElementById('hint_used_on_this_q').value === 'true';
+        let fiftyFiftyUsedOnThisQ = document.getElementById('fifty_fifty_used_on_this_q').value === 'true';
+
+        let timeLeft = timeLimitPerQuestion;
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                timerSpan.textContent = timeLeft;
+
+                if (timeLeft <= 10 && timeLeft > 0) {
+                    timerDisplay.classList.add('warning');
+                    timerDisplay.classList.remove('critical');
+                } else if (timeLeft <= 5 && timeLeft > 0) {
+                    timerDisplay.classList.add('critical');
+                    timerDisplay.classList.remove('warning');
+                } else {
+                    timerDisplay.classList.remove('warning', 'critical');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    const selectedAnswer = quizForm.querySelector('input[name="answer"]:checked');
+                    if (!selectedAnswer) {
+                        // If no answer selected, set an empty answer for backend to handle as incorrect/timeout
+                        const noAnswerInput = document.createElement('input');
+                        noAnswerInput.type = 'hidden';
+                        noAnswerInput.name = 'answer';
+                        noAnswerInput.value = '';
+                        quizForm.appendChild(noAnswerInput);
+                    }
+                    flashMessage('Time\'s up!', 'danger');
+                    quizForm.submit(); // Submit the form automatically
+                }
+            }, 1000);
+        }
+
+        timerSpan.textContent = timeLeft; // Display initial time
+        startTimer(); // Start the timer
+
+        // Prevent form submission on Enter key
+        quizForm.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        // Flash message function for client-side notifications
+        function flashMessage(message, type) {
+            const flashDiv = document.createElement('div');
+            flashDiv.textContent = message;
+            flashDiv.style.position = 'fixed';
+            flashDiv.style.top = '20px';
+            flashDiv.style.left = '50%';
+            flashDiv.style.transform = 'translateX(-50%)';
+            flashDiv.style.padding = '12px 24px';
+            flashDiv.style.borderRadius = '8px';
+            flashDiv.style.backgroundColor = type === 'danger' ? '#e74c3c' : '#27ae60';
+            flashDiv.style.color = 'white';
+            flashDiv.style.fontWeight = '600';
+            flashDiv.style.zIndex = '1000';
+            document.body.appendChild(flashDiv);
+            setTimeout(() => {
+                flashDiv.remove();
+            }, 3000);
+        }
+
+        // Hint Button Logic
+        if (hintButton) { // Check if hint button exists for this question
+            hintButton.addEventListener('click', function() {
+                if (hintUsedOnThisQ) return; // Prevent multiple uses per question
+
+                hintDisplay.style.display = 'block'; // Show the hint text
+                hintUsedOnThisQ = true; // Mark hint as used for this question
+                document.getElementById('hint_used_on_this_q').value = 'true'; // Update hidden input
+                hintButton.disabled = true; // Disable the button after use
+                flashMessage('Hint used!', 'info'); // Provide user feedback
+            });
+        }
+
+        // 50/50 Button Logic
+        if (fiftyFiftyButton) { // Check if 50/50 button exists (it should always)
+            fiftyFiftyButton.addEventListener('click', function() {
+                if (fiftyFiftyUsedOnThisQ) return; // Prevent multiple uses per question
+
+                const options = Array.from(optionsContainer.querySelectorAll('label'));
+                // The correct option is passed from Jinja
+                const correctOption = "{{ question.correct_option }}"; 
+
+                // Find all incorrect options
+                const incorrectOptions = options.filter(opt => opt.getAttribute('data-option') !== correctOption);
+
+                // Randomly pick 2 incorrect options to hide
+                const toRemove = getRandomElements(incorrectOptions, 2);
+
+                toRemove.forEach(opt => {
+                    opt.style.display = 'none'; // Hide the options
+                    // Also disable the radio button for hidden options to prevent selection
+                    const radioInput = opt.querySelector('input[type="radio"]');
+                    if (radioInput) {
+                        radioInput.disabled = true;
+                        radioInput.checked = false; // Uncheck if it was selected
+                    }
+                });
+
+                fiftyFiftyUsedOnThisQ = true; // Mark 50/50 as used for this question
+                document.getElementById('fifty_fifty_used_on_this_q').value = 'true'; // Update hidden input
+                fiftyFiftyButton.disabled = true; // Disable the button after use
+                flashMessage('50/50 used!', 'info'); // Provide user feedback
+            });
+        }
+
+        // Helper function to get random elements from an array
+        function getRandomElements(arr, count) {
+            let _arr = [...arr]; // Create a shallow copy to avoid modifying original array
+            let result = [];
+            for (let i = 0; i < count; i++) {
+                if (_arr.length === 0) break; // Avoid infinite loop if not enough elements
+                const idx = Math.floor(Math.random() * _arr.length);
+                result.push(_arr[idx]);
+                _arr.splice(idx, 1); // Remove the picked element from the copy
+            }
+            return result;
+        }
+    });
+</script>
+
+{% endblock %}

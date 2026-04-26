@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}Choose Your Path{% endblock %}
+
+{% block content %}
+<style>
+  .path-container {
+    text-align: center;
+    padding: 60px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .path-container h1 {
+    font-size: 38px;
+    color: #6c0066;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  .button-group a {
+    margin: 12px 20px;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 15px rgba(154, 28, 240, 0.3);
+  }
+
+  .button {
+    background-color: #9a1cf0;
+    color: white;
+  }
+
+  .button:hover {
+    background-color: #7a0ec5;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(122, 14, 197, 0.5);
+  }
+
+  .button-secondary {
+    background-color: #ffc4ee;
+    color: #6c0066;
+    box-shadow: 0 6px 15px rgba(255, 196, 238, 0.5);
+  }
+
+  .button-secondary:hover {
+    background-color: #f59eea;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(245, 158, 234, 0.7);
+  }
+
+  /* Icon styling */
+  .button .icon {
+    font-size: 24px;
+  }
+</style>
+
+<div class="path-container">
+  <h1>Choose Your Path</h1>
+  <div class="button-group">
+    <a href="{{ url_for('admin_login') }}" class="button">
+      <span class="icon">🔐</span> Admin Login
+    </a>
+    <a href="{{ url_for('user_login') }}" class="button">
+      <span class="icon">👤</span> User Login
+    </a>
+    <a href="{{ url_for('user_register') }}" class="button-secondary">
+      <span class="icon">✍️</span> New User? Register
+    </a>
+  </div>
+</div>
+{% endblock %}

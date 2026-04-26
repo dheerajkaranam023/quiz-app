@@ -1,0 +1,182 @@
+{% extends "layout.html" %}
+
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+<style>
+  .login-form {
+    background-color: #fffdf8;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    padding: 40px 50px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .login-form h2 {
+    color: #6c0066;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .login-form div {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .login-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .login-form input[type="email"],
+  .login-form input[type="password"] {
+    width: 70%;
+    padding: 15px 15px 15px 45px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffe6db;
+    font-size: 18px;
+    color: #2a2a2a;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+  }
+
+  .login-form input[type="email"]:focus,
+  .login-form input[type="password"]:focus {
+    outline: none;
+    background-color: #ffd7c7;
+    box-shadow: 0 0 8px #9a1cf0;
+  }
+
+  .login-form input[type="submit"] {
+    background-color: #9a1cf0;
+    color: #fff0ea;
+    border: none;
+    padding: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 60%;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .login-form input[type="submit"]:hover {
+    background-color: #7a0ec5;
+  }
+
+  .login-form p {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 16px;
+    color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .login-form p a {
+    color: #9a1cf0;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .login-form p a:hover {
+    text-decoration: underline;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 18%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c0066;
+    font-size: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .login-form {
+      padding: 30px 20px;
+    }
+    .login-form input[type="email"],
+    .login-form input[type="password"] {
+      width: 85%;
+      padding-left: 45px;
+    }
+    .input-icon {
+      left: 10%;
+    }
+  }
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="login-form">
+  <h2>
+    <i class="fas fa-sign-in-alt"></i> User Login
+  </h2>
+  
+  <form method="POST" action="{{ url_for('user_login') }}">
+      <div>
+          <label for="email">
+            <i class="fas fa-envelope"></i> Email:
+          </label>
+          <div style="position: relative; width: 70%;">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email" required>
+          </div>
+      </div>
+      <div>
+          <label for="password">
+            <i class="fas fa-lock"></i> Password:
+          </label>
+          <div style="position: relative; width: 70%;">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" name="password" required>
+          </div>
+      </div>
+      <div>
+          <input type="submit" value="&#xf090; Login">
+      </div>
+  </form>
+  
+  <p>
+    <i class="fas fa-user-plus"></i> Don't have an account? 
+    <a href="{{ url_for('user_register') }}">
+      <i class="fas fa-edit"></i> Register here
+    </a>
+  </p>
+</div>
+
+<script>
+  // Convert submit button text to icon using Font Awesome
+  document.querySelector('input[type="submit"]').value = '\uF090 Login';
+</script>
+{% endblock %}

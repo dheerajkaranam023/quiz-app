@@ -1,0 +1,144 @@
+{% extends "layout.html" %}
+
+{% block title %}Create New Quiz{% endblock %}
+
+{% block content %}
+<style>
+    /* Main container styling */
+    .quiz-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    /* Form styling */
+    form {
+        margin-bottom: 40px;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+        color: #6c0066;
+    }
+    
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+        background-color: #fff0ea;
+        transition: all 0.3s ease;
+    }
+    
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #9a1cf0;
+        box-shadow: 0 0 0 2px rgba(154, 28, 240, 0.2);
+    }
+    
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+    
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    
+    /* Button styling */
+    .button-primary {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+        border: none;
+        padding: 14px 25px;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .button-primary:hover {
+        background-color: #7a0ec5;
+        transform: translateY(-2px);
+    }
+    
+    .button-secondary {
+        background-color: #ffc4ee;
+        color: #6c0066;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 12px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .button-secondary:hover {
+        background-color: #f59eea;
+        transform: translateY(-2px);
+    }
+    
+    /* Timer specific styling */
+    .timer-input {
+        position: relative;
+    }
+    
+    .timer-input::after {
+        content: "seconds";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c0066;
+        font-weight: 500;
+    }
+</style>
+
+<div class="quiz-container">
+    <h2><i class="fas fa-plus-circle"></i> Create New Quiz</h2>
+    
+    <form method="POST" action="{{ url_for('create_quiz') }}">
+        <div class="form-group">
+            <label for="quiz_name"><i class="fas fa-question-circle"></i> Quiz Name:</label>
+            <input type="text" id="quiz_name" name="quiz_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description"><i class="fas fa-align-left"></i> Description:</label>
+            <textarea id="description" name="description" rows="5" required></textarea>
+        </div>
+        
+        <div class="form-group timer-input">
+            <label for="time_limit_per_question"><i class="fas fa-stopwatch"></i> Time Limit:</label>
+            <input type="number" id="time_limit_per_question" name="time_limit_per_question" min="1" value="60" required>
+        </div>
+        
+        <button type="submit" class="button-primary">
+            <i class="fas fa-save"></i> Create Quiz
+        </button>
+    </form>
+
+    <hr>
+    <a href="{{ url_for('admin_dashboard') }}" class="button-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}

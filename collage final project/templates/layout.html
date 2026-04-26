@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Quiz App{% endblock %}</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0 20px 20px 20px;
+            background: linear-gradient(135deg, #eab0d9, #caa4f7, #ffb493);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fffdf8;
+            padding: 30px 40px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+            color: #2a2a2a;
+        }
+        h1, h2, h3 {
+            color: #6c0066;
+            margin-top: 0;
+        }
+        nav {
+            background-color: #6c0066;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        nav a {
+            color: #fff0ea;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        nav a:hover {
+            text-decoration: underline;
+            color: #ffb493;
+        }
+        nav a i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        .flash-messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+        .flash-messages li {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .flash-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .flash-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .flash-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ffe6db;
+            padding: 14px 16px;
+            text-align: left;
+        }
+        th {
+            background-color: #9a1cf0;
+            color: #fff0ea;
+            font-weight: 700;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #fff0ea;
+        }
+        tbody tr:hover {
+            background-color: #caa4f7;
+            color: #fff0ea;
+        }
+        .button, input[type="submit"] {
+            background-color: #9a1cf0;
+            color: #fff0ea;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            margin: 0 5px 10px 0;
+        }
+        .button:hover, input[type="submit"]:hover {
+            background-color: #7a0ec5;
+        }
+        .button-secondary {
+            background-color: #6c0066;
+        }
+        .button-secondary:hover {
+            background-color: #4e004a;
+        }
+        .button-danger {
+            background-color: #c43375;
+        }
+        .button-danger:hover {
+            background-color: #8a2355;
+        }
+        form div {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #2a2a2a;
+        }
+        input[type="text"], input[type="email"], input[type="password"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ffe6db;
+            font-size: 14px;
+            color: #2a2a2a;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            background-color: #ffd7c7;
+        }
+        textarea {
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+            {% if session.get('user_id') or session.get('admin_id') %}
+                <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% endif %}
+            {% if session.get('admin_id') %}
+                <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</a>
+            {% endif %}
+            <a href="{{ url_for('help_desk') }}"><i class="fas fa-question-circle"></i> Help</a>
+        </nav>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                {% for category, message in messages %}
+                    <li class="flash-{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

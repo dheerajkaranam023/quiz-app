@@ -1,0 +1,195 @@
+{% extends "layout.html" %}
+
+{% block title %}User Registration{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #eab0d9, #caa4f7, #ffb493);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container {
+        background-color: #fffdf8;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        padding: 40px 30px;
+        max-width: 420px;
+        width: 100%;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-icon {
+        font-size: 50px;
+        color: #9a1cf0;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #6c0066;
+        margin: 0;
+        font-weight: 700;
+        font-size: 24px;
+    }
+
+    form div {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    label i {
+        font-size: 16px;
+        color: #6c0066;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px 12px 12px 40px;
+        border: none;
+        border-radius: 10px;
+        background-color: #ffe6db;
+        font-size: 14px;
+        color: #2a2a2a;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 12px;
+        top: 38px;
+        color: #6c0066;
+        font-size: 16px;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        outline: none;
+        background-color: #ffd7c7;
+    }
+
+    input[type="submit"] {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #7a0ec5;
+        transform: translateY(-2px);
+    }
+
+    p {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #2a2a2a;
+    }
+
+    a {
+        color: #9a1cf0;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container">
+    <div class="form-header">
+        <div class="form-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h2>User Registration</h2>
+    </div>
+    
+    <form method="POST" action="{{ url_for('user_register') }}">
+        <div>
+            <label for="username">
+                <i class="fas fa-user"></i> Username:
+            </label>
+            <div class="input-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <input type="text" id="username" name="username" required>
+        </div>
+        
+        <div>
+            <label for="email">
+                <i class="fas fa-envelope"></i> Email:
+            </label>
+            <div class="input-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div>
+            <label for="password">
+                <i class="fas fa-lock"></i> Password:
+            </label>
+            <div class="input-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div>
+            <label for="confirm_password">
+                <i class="fas fa-lock"></i> Confirm Password:
+            </label>
+            <div class="input-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+        </div>
+        
+        <div>
+            <input type="submit" value="Register">
+        </div>
+    </form>
+    
+    <p>Already have an account? 
+        <a href="{{ url_for('user_login') }}">
+            <i class="fas fa-sign-in-alt"></i> Login here
+        </a>
+    </p>
+</div>
+{% endblock %}

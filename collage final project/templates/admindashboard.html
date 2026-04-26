@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    /* Add any custom CSS for admin dashboard here if not already in layout.html */
+    .dashboard-container {
+        padding: 20px;
+    }
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px; /* Space between the main action buttons */
+        margin-bottom: 30px;
+    }
+    .main-action-button {
+        text-decoration: none;
+        font-weight: 600;
+        padding: 12px 25px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+    .main-action-button.create-quiz {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+    }
+    .main-action-button.create-quiz:hover {
+        background-color: #7a0ec5;
+    }
+    .main-action-button.view-feedback {
+        background-color: #007bff; /* A distinct color for feedback */
+        color: #ffffff;
+    }
+    .main-action-button.view-feedback:hover {
+        background-color: #0056b3;
+    }
+
+    /* Table styles for quizzes */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden; /* Ensures rounded corners on table */
+    }
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+        color: #333;
+    }
+    tr:last-child td {
+        border-bottom: none;
+    }
+    tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+    .action-buttons-td {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px; /* Space between action buttons within a cell */
+    }
+    .action-button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        white-space: nowrap; /* Prevent button text from breaking */
+    }
+    .action-button.add-questions {
+        background-color: #6c757d;
+        color: white;
+    }
+    .action-button.view-attempts {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+    }
+    .action-button.leaderboard {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ session.admin_email }}!</p>
+
+    <h3>🛠️ Management Tools</h3>
+    <div class="button-group">
+        <a href="{{ url_for('create_quiz') }}" class="main-action-button create-quiz">
+            ➕ Create New Quiz
+        </a>
+        <a href="{{ url_for('admin_feedback') }}" class="main-action-button view-feedback">
+            💬 View Feedback
+        </a>
+    </div>
+
+    <h4>📋 Your Quizzes:</h4>
+    {% if quizzes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz Name</th>
+                    <th>Description</th>
+                    <th>Created At</th>
+                    <th>Attempt Count</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ quiz.quiz_name }}</td>
+                    <td>{{ quiz.description }}</td>
+                    <td>{{ quiz.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ quiz.attempt_count }}</td>
+                    <td class="action-buttons-td">
+                        <a href="{{ url_for('add_question', quiz_id=quiz.quiz_id) }}" class="action-button add-questions">
+                            ✏️ Add Questions
+                        </a>
+                        <a href="{{ url_for('view_quiz_attempts', quiz_id=quiz.quiz_id) }}" class="action-button view-attempts">
+                            📊 View Attempts
+                        </a>
+                        <a href="{{ url_for('leaderboard', quiz_id=quiz.quiz_id) }}" class="action-button leaderboard">
+                            🏆 Leaderboard
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You haven't created any quizzes yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

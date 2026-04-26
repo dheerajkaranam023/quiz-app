@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome to Quiz App{% endblock %}
+
+{% block content %}
+<style>
+    .welcome-container {
+        background-color: #fffdf8;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+        max-width: 700px;
+        margin: 40px auto;
+        text-align: center;
+    }
+
+    .welcome-container h1 {
+        color: #6c0066;
+        font-size: 32px;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .welcome-container h1 i {
+        margin-right: 10px;
+    }
+
+    .welcome-container p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        color: #444;
+        font-weight: 500;
+    }
+
+    .feature-list {
+        list-style-type: none;
+        padding: 0;
+        text-align: left;
+        margin: 0 auto 30px;
+        max-width: 600px;
+    }
+
+    .feature-list li {
+        background-color: #f6f0ea;
+        margin: 12px 0;
+        padding: 15px 20px 15px 55px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-list li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .feature-list li i {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9a1cf0;
+        font-size: 20px;
+        width: 25px;
+        text-align: center;
+    }
+
+    .get-started-btn {
+        background-color: #9a1cf0;
+        color: white;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .get-started-btn:hover {
+        background-color: #7a0ec5;
+        transform: translateY(-2px);
+    }
+
+    .feature-section {
+        margin-bottom: 35px;
+    }
+
+    .feature-section h2 {
+        color: #6c0066;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="welcome-container">
+    <h1><i class="fas fa-trophy"></i>Welcome to Smart Interactive Video-Based Quiz Platform!</h1>
+    <p>Your one-stop platform for creating, sharing, and taking interactive quizzes.</p>
+
+    <div class="feature-section">
+        <h2><i class="fas fa-star"></i>Key Features</h2>
+        <ul class="feature-list">
+            <li><i class="fas fa-user-cog"></i>Admin accounts for quiz management</li>
+            <li><i class="fas fa-lock"></i>Secure user registration and login</li>
+            <li><i class="fas fa-plus-square"></i>Admins can create and describe quizzes</li>
+            <li><i class="fas fa-list-ol"></i>Support for multiple-choice questions (A, B, C, D)</li>
+            <li><i class="fas fa-lightbulb"></i>Optional hints to guide users</li>
+            <li><i class="fas fa-video"></i>Video-based questions with embedded video content</li>
+            <li><i class="fas fa-life-ring"></i>50-50 lifeline to eliminate two wrong options</li>
+            <li><i class="fas fa-chart-line"></i>Track user scores and quiz attempt history</li>
+            <li><i class="fas fa-medal"></i>Leaderboards to see top performers</li>
+            <li><i class="fas fa-clock"></i>Timed questions for added challenge</li>
+            <li><i class="fas fa-headset"></i>24/7 help and support desk</li>
+        </ul>
+    </div>
+
+    <a href="{{ url_for('welcome') }}" class="get-started-btn">
+        <i class="fas fa-rocket"></i>Get Started
+    </a>
+</div>
+{% endblock %}

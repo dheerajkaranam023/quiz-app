@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Feedback Panel{% endblock %}
+
+{% block content %}
+<style>
+    .btn-custom {
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+    .btn-custom:hover {
+        background-color: #c82333 !important;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow p-4" style="border-radius: 15px;">
+        <h2 class="mb-3">📊 Feedback Panel</h2>
+        <p class="lead">Review user feedback submitted through the platform.</p>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-4">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        {% if feedback_entries %}
+        <div class="table-responsive" style="max-width: 100%; overflow-x: auto;">
+            <table class="table table-striped table-bordered" style="min-width: 1200px;">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>🆔 ID</th>
+                        <th>👤 User (if logged in)</th>
+                        <th>📝 Name (Optional)</th>
+                        <th>📧 Email (Optional)</th>
+                        <th>🧑‍💼 Role</th>
+                        <th>🌟 Overall Experience</th>
+                        <th>🧬 Ease of Use</th>
+                        <th>📚 Content Relevance</th>
+                        <th>⚙️ Platform Smoothness</th>
+                        <th>🔧 Useful Features</th>
+                        <th>➕ Features to Add</th>
+                        <th>🎨 UI Design</th>
+                        <th>♿ Accessibility</th>
+                        <th>📢 Recommendation</th>
+                        <th>⏰ Submitted At</th>
+                        <th>🗑️ Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in feedback_entries %}
+                    <tr>
+                        <td>{{ entry.feedback_id }}</td>
+                        <td>{{ entry.username if entry.username else 'N/A' }}</td>
+                        <td>{{ entry.name if entry.name else 'N/A' }}</td>
+                        <td>{{ entry.email if entry.email else 'N/A' }}</td>
+                        <td>{{ entry.role if entry.role else 'N/A' }}</td>
+                        <td>{{ entry.overall_experience if entry.overall_experience else 'N/A' }}</td>
+                        <td>{{ entry.ease_of_use if entry.ease_of_use else 'N/A' }}</td>
+                        <td>{{ entry.content_relevance if entry.content_relevance else 'N/A' }}</td>
+                        <td>{{ entry.platform_smoothness if entry.platform_smoothness else 'N/A' }}</td>
+                        <td>
+                            {% if entry.most_useful_features %}
+                                {% set features = entry.most_useful_features | from_json %}
+                                {% if features %}
+                                    <ul class="mb-0 ps-3">
+                                    {% for feature in features %}
+                                        <li>{{ feature }}</li>
+                                    {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ entry.features_to_add if entry.features_to_add else 'N/A' }}</td>
+                        <td>{{ entry.ui_design_rating if entry.ui_design_rating else 'N/A' }}</td>
+                        <td>{{ entry.accessibility if entry.accessibility else 'N/A' }}</td>
+                        <td>{{ entry.recommend_platform if entry.recommend_platform else 'N/A' }}</td>
+                        <td>{{ entry.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <form action="{{ url_for('delete_feedback', feedback_id=entry.feedback_id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this feedback entry?');">
+                                <button type="submit" class="btn btn-danger btn-sm btn-custom">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No feedback entries found yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

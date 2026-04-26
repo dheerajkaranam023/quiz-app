@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz Results{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #eab0d9, #caa4f7, #ffb493);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    div.results-container {
+        background-color: #fffdf8;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        padding: 40px 30px;
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+        color: #2a2a2a;
+    }
+
+    h2 {
+        color: #6c0066;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+    .button {
+        text-decoration: none;
+        font-weight: 600;
+        padding: 12px 25px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 0 10px 15px 10px; /* Added bottom margin for spacing between buttons */
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+
+    .button-primary {
+        background-color: #9a1cf0;
+        color: #fff0ea;
+    }
+    .button-primary:hover {
+        background-color: #7a0ec5;
+    }
+
+    .button-danger {
+        background-color: #c43375;
+        color: #fff0ea;
+    }
+    .button-danger:hover {
+        background-color: #8a2355;
+    }
+
+    /* New feedback button style */
+    .button-info {
+        background-color: #007bff; /* Standard blue for info/action */
+        color: #ffffff;
+    }
+    .button-info:hover {
+        background-color: #0056b3;
+    }
+
+    /* Added symbol styles */
+    .icon {
+        font-size: 28px;
+        vertical-align: middle;
+        margin-right: 8px;
+    }
+    
+    .button .icon-small {
+        font-size: 20px;
+        vertical-align: middle;
+        margin-right: 6px;
+    }
+
+    /* Adjust button container for better stacking on smaller screens */
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px; /* Space between buttons */
+        margin-top: 20px;
+    }
+</style>
+
+<div class="results-container">
+    <h2><span class="icon">🏆</span> Quiz Results for "{{ quiz_name }}"</h2>
+    <p>You scored: <strong><span class="icon">✨</span>{{ score }} out of {{ total_questions }}</strong></p>
+
+    {% if hints_used is not none and fifty_fifty_used is not none %}
+        <p>Lifelines used: <br>
+           Hints: <strong>{{ hints_used }}</strong> &bull; 50/50: <strong>{{ fifty_fifty_used }}</strong>
+        </p>
+    {% endif %}
+
+    <div class="button-group">
+        <a href="{{ url_for('feedback_form') }}" class="button button-info">
+            <span class="icon-small">📝</span> Provide Feedback
+        </a>
+        <a href="{{ url_for('user_dashboard') }}" class="button button-primary">
+            <span class="icon-small">🔙</span> Back to Quizzes
+        </a>
+        <a href="{{ url_for('logout') }}" class="button button-danger">
+            <span class="icon-small">🚪</span> Logout
+        </a>
+    </div>
+</div>
+{% endblock %}
